@@ -35,6 +35,12 @@ mkdir -p "$STAGE"
 install -m 0755 "$CLIENT_BIN" "$STAGE/t3-desktop"
 install -m 0755 "$SERVER_BIN" "$STAGE/t3code-server"
 
+# Drop debug/symbol tables unless STRIP=0: the client shrinks from ~171 MB to ~137 MB.
+if [ "${STRIP:-1}" = "1" ] && command -v strip >/dev/null 2>&1; then
+  echo "==> stripping binaries"
+  strip --strip-unneeded "$STAGE/t3-desktop" "$STAGE/t3code-server"
+fi
+
 # --- tools (cached under build/tools) -------------------------------------------------------
 if [ ! -x "$TOOLS/nfpm" ]; then
   echo "==> downloading nfpm v${NFPM_VERSION}"

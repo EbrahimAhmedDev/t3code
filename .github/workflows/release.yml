@@ -112,6 +112,7 @@ jobs:
           name: T3 Code v2 ${{ env.VERSION }}
           prerelease: ${{ inputs.prerelease || false }}
           generate_release_notes: true
+          overwrite_files: true
           files: |
             dist/T3Code-v2-${{ env.VERSION }}-x86_64.AppImage
             dist/t3code-v2_${{ env.VERSION }}-1_amd64.deb
@@ -181,5 +182,6 @@ jobs:
           name: T3 Code v2 ${{ env.VERSION }}
           prerelease: ${{ inputs.prerelease || false }}
           generate_release_notes: true
+          overwrite_files: true
           files: |
             T3Code-v2-${{ env.VERSION }}-windows-x64.zip
